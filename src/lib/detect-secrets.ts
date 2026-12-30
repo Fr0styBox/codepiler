@@ -13,7 +13,11 @@ const PATTERNS: { kind: string; pattern: RegExp }[] = [
     { kind: "API key (sk-…)", pattern: /\bsk-(?:[a-z]+-)?[A-Za-z0-9_-]{32,}/ },
     { kind: "Stripe key", pattern: /\b[rs]k_live_[0-9A-Za-z]{20,}\b/ },
     { kind: "Slack token", pattern: /\bxox[abpors]-[0-9A-Za-z-]{10,}\b/ },
-    { kind: "Google API key", pattern: /\bAIza[0-9A-Za-z_-]{35}\b/ }
+    { kind: "Google API key", pattern: /\bAIza[0-9A-Za-z_-]{35}\b/ },
+    { kind: "npm token", pattern: /\bnpm_[A-Za-z0-9]{36}\b/ },
+    { kind: "GitLab token", pattern: /\bglpat-[A-Za-z0-9_-]{20}\b/ },
+    { kind: "Hugging Face token", pattern: /\bhf_[A-Za-z0-9]{34}\b/ },
+    { kind: "SendGrid API key", pattern: /\bSG\.[A-Za-z0-9_-]{22}\.[A-Za-z0-9_-]{43}\b/ }
 ];
 
 export type SecretFinding = { path: string; kind: string };

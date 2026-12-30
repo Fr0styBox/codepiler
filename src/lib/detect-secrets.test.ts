@@ -20,6 +20,33 @@ describe("findSecrets", () => {
         ]);
     });
 
+    it("finds npm, GitLab, Hugging Face and SendGrid keys", () => {
+        const findings = findSecrets([
+            file("r/npm.ts", `token = "${"npm_" + "a".repeat(36)}"`),
+            file("r/gitlab.ts", `token = "${"glpat-" + "b".repeat(20)}"`),
+            file("r/hf.py", `token = "${"hf_" + "c".repeat(34)}"`),
+            file("r/sendgrid.ts", `key = "${"SG." + "d".repeat(22)}.${"e".repeat(43)}"`)
+        ]);
+
+        expect(findings).toEqual([
+            { path: "r/npm.ts", kind: "npm token" },
+            { path: "r/gitlab.ts", kind: "GitLab token" },
+            { path: "r/hf.py", kind: "Hugging Face token" },
+            { path: "r/sendgrid.ts", kind: "SendGrid API key" }
+        ]);
+    });
+
+    it("leaves lookalikes of those keys alone", () => {
+        expect(
+            findSecrets([
+                file("r/npm.ts", `const name = "npm_${"a".repeat(20)}";`),
+                file("r/gitlab.ts", `const name = "glpat-short";`),
+                file("r/hf.py", `token = "hf_shortexample";`),
+                file("r/sendgrid.ts", `const key = "SG.${"d".repeat(22)}.short";`)
+            ])
+        ).toEqual([]);
+    });
+
     it("leaves ordinary code alone", () => {
         expect(
             findSecrets([
